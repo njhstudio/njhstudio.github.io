@@ -15,7 +15,12 @@
   형제 앱(galpi.html 등)과 같은 꼴이다: 한 페이지에 영문 → 한국어를 모두 싣는다.
   문서 언어는 en, 한국어 절만 section lang="ko".
 
-  근거가 된 앱 사실(2026-10-10 코드 기준): 시스템 사진 선택기로 고른 파일 1개만 앱 캐시에
+  2026-12-02 개정: iOS(사진 보관함 권한·ATT·영상 사본 보관 시점) 추가, 광고 위치를 실제 배치로 바로잡음
+  (전면광고는 결과를 열 때가 아니라 [시작]을 누를 때, 준비 화면 배너·앱 시작 광고 누락). iOS 사실:
+  시스템 사진 선택기(PHPicker)로 고른 파일만 앱 캐시에 사본, 추론은 Core ML, 결과는 사진 앱 Malgeum
+  앨범(보관함 읽기·쓰기 권한을 청하고, 거절하면 추가 전용), 앱 안 영상 사본은 다음 작업 시작·앱 재시작 때
+  삭제, IDFA 는 ATT 허용 시에만(UMP 의 IDFA 설명 메시지가 ATT 를 띄움).
+  근거가 된 앱 사실(2026-10-10 코드 기준, Android): 시스템 사진 선택기로 고른 파일 1개만 앱 캐시에
   사본으로 받음, 화질 개선은 기기 안(LiteRT), 저장소 권한 없음, 결과는 MediaStore 로
   Pictures/Malgeum·Movies/Malgeum 에 새 파일, 원본 수정 없음, 앱 안 결과 사본 7일 뒤 삭제,
   앱 자체 네트워크 요청 없음(AdMob·UMP 뿐), 분석·크래시 SDK·로그인·알림·인앱결제 없음,
@@ -46,7 +51,7 @@
 <section lang="en">
 
 <h1>Privacy Policy — Malgeum</h1>
-<p class="date">Effective: 2026-10-10 &middot; NJHouse</p>
+<p class="date">Effective: 2026-12-02 (first version 2026-10-10) &middot; NJHouse</p>
 
 <div class="lead">
   <p>Malgeum (&ldquo;the app&rdquo;) improves the quality of your photos and videos (upscaling and noise reduction) <strong>on your own device</strong>.</p>
@@ -66,8 +71,10 @@
 
 <h2>2. Photo and video access</h2>
 <ul>
-  <li>You pick a photo or video with the <strong>system photo picker</strong> (on Android 10, the system file picker). The app can only see the one file you picked. It does not ask for permission to read your storage or gallery.</li>
-  <li>The original file is <strong>never modified</strong>. The result is saved as a <strong>new file</strong> in your gallery under <code>Pictures/Malgeum</code> or <code>Movies/Malgeum</code>.</li>
+  <li>You pick a photo or video with the <strong>system photo picker</strong> (on Android 10, the system file picker). The app can only see the one file you picked. Picking a file needs no permission.</li>
+  <li>The original file is <strong>never modified</strong>. The result is saved as a <strong>new file</strong>: on Android in your gallery under <code>Pictures/Malgeum</code> or <code>Movies/Malgeum</code>, on iPhone and iPad in a <code>Malgeum</code> album in the Photos app.</li>
+  <li><strong>Android:</strong> the app does not ask for permission to read your storage or gallery.</li>
+  <li><strong>iPhone and iPad:</strong> to save results into the Malgeum album and to find or delete the results it saved, the app asks for access to your photo library the first time it saves a result. &ldquo;Limited Access&rdquo; is enough. If you decline, the app asks only for permission to add photos and saves results with that. The app does not read, analyse or upload your other photos.</li>
 </ul>
 
 <h2>3. What is stored on your device</h2>
@@ -75,7 +82,7 @@
 <table>
 <tr><th>What</th><th>Why</th><th>Where</th></tr>
 <tr><td>A temporary copy of the file you picked, preview images</td><td>Processing and before/after comparison</td><td>App cache on device</td></tr>
-<tr><td>A copy of the result</td><td>Showing the result and retrying the gallery save</td><td>App storage on device, deleted automatically after 7 days (video copies are deleted as soon as they are saved to the gallery)</td></tr>
+<tr><td>A copy of the result</td><td>Showing the result and retrying the gallery save</td><td>App storage on device, deleted automatically after 7 days. Video copies are deleted as soon as they are saved to the gallery (Android), or when you start the next job or reopen the app (iPhone and iPad)</td></tr>
 <tr><td>Settings (processing method, photo format)</td><td>Keeping your choices</td><td>App preferences on device</td></tr>
 <tr><td>Last job record (path of the last file, whether it finished, number of finished jobs)</td><td>Resuming or reopening the last job; not showing a full-screen ad after your first job</td><td>App preferences on device</td></tr>
 <tr><td>Time-estimate correction (ratio of actual to estimated time)</td><td>Making the estimated processing time accurate on your device</td><td>App preferences on device</td></tr>
@@ -85,11 +92,12 @@
 <p>Uninstalling the app deletes all of the above. Results already saved to your gallery stay there until you delete them.</p>
 
 <h2>4. Advertising</h2>
-<p>The app is free and shows ads from <strong>Google AdMob</strong> (a banner on the home and result screens, an ad on the processing screen, and a full-screen ad when a result opens). To serve ads, AdMob may collect your device&rsquo;s advertising ID, approximate location (from IP address), and ad interaction and diagnostic data. This is collected by Google; the developer does not receive it. Your photos and videos are never shared with Google or anyone else.</p>
+<p>The app is free and shows ads from <strong>Google AdMob</strong>: a banner at the bottom of the home, setup and result screens, an ad on the processing screen, a full-screen ad at most once every three hours when you start processing, and an ad at most once every six hours when you open or return to the app on the home screen. There are no ads on the settings screen. To serve ads, AdMob may collect your device&rsquo;s advertising ID, approximate location (from IP address), and ad interaction and diagnostic data. This is collected by Google; the developer does not receive it. Your photos and videos are never shared with Google or anyone else.</p>
 <ul>
   <li>Google&rsquo;s data practices: <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a></li>
-  <li>Reset or delete your advertising ID: device Settings &rarr; Google &rarr; Ads (or Settings &rarr; Privacy &rarr; Ads)</li>
+  <li>Reset or delete your advertising ID (Android): device Settings &rarr; Google &rarr; Ads (or Settings &rarr; Privacy &rarr; Ads)</li>
 </ul>
+<p><strong>On iPhone and iPad</strong>, the app first explains ad tracking and then iOS asks whether to allow tracking (App Tracking Transparency). The advertising identifier (IDFA) is used only if you allow it. If you do not, you see the same number of ads, not personalised by tracking, and every feature works the same. You can change this at any time under Settings &rarr; Privacy &amp; Security &rarr; Tracking.</p>
 <p><strong>If you are in the EEA or the UK</strong>, the app asks for your advertising consent the first time you open it. You can change that choice at any time under <strong>Settings &rarr; Ad consent settings</strong>. Declining does not restrict any feature of the app.</p>
 <p>No feature of the app is locked behind ads or payment, and there are no in-app purchases.</p>
 
@@ -112,7 +120,7 @@
 <section lang="ko">
 
 <h1>개인정보 처리방침 — Malgeum</h1>
-<p class="date">시행일: 2026-10-10 &middot; NJHouse</p>
+<p class="date">시행일: 2026-12-02 (최초 2026-10-10) &middot; NJHouse</p>
 
 <div class="lead">
   <p>Malgeum(이하 &ldquo;이 앱&rdquo;)은 사진과 영상의 화질을 <strong>사용자 기기 안에서</strong> 개선(해상도 확대·노이즈 줄이기)하는 앱입니다.</p>
@@ -132,8 +140,10 @@
 
 <h2>2. 사진·영상 접근</h2>
 <ul>
-  <li>사진·영상은 <strong>시스템 사진 선택기</strong>(Android 10에서는 시스템 파일 선택기)로 고릅니다. 앱은 사용자가 고른 그 파일 하나만 볼 수 있으며, 저장소나 갤러리 읽기 권한을 요청하지 않습니다.</li>
-  <li>원본 파일은 <strong>수정하지 않습니다.</strong> 결과는 갤러리의 <code>Pictures/Malgeum</code> 또는 <code>Movies/Malgeum</code> 폴더에 <strong>새 파일</strong>로 저장됩니다.</li>
+  <li>사진·영상은 <strong>시스템 사진 선택기</strong>(Android 10에서는 시스템 파일 선택기)로 고릅니다. 앱은 사용자가 고른 그 파일 하나만 볼 수 있으며, 파일을 고르는 데는 권한이 필요 없습니다.</li>
+  <li>원본 파일은 <strong>수정하지 않습니다.</strong> 결과는 <strong>새 파일</strong>로 저장됩니다. Android는 갤러리의 <code>Pictures/Malgeum</code> 또는 <code>Movies/Malgeum</code> 폴더, iPhone·iPad는 사진 앱의 <code>Malgeum</code> 앨범입니다.</li>
+  <li><strong>Android:</strong> 저장소나 갤러리 읽기 권한을 요청하지 않습니다.</li>
+  <li><strong>iPhone·iPad:</strong> 결과를 Malgeum 앨범에 저장하고 앱이 저장한 결과를 찾거나 지우기 위해, 처음 결과를 저장할 때 사진 보관함 접근 권한을 요청합니다. &ldquo;제한된 접근&rdquo;으로도 충분합니다. 거부하면 사진 추가 권한만 요청해 그 권한으로 결과를 저장합니다. 다른 사진을 읽거나 분석하거나 업로드하지 않습니다.</li>
 </ul>
 
 <h2>3. 기기 안에 저장되는 것</h2>
@@ -141,7 +151,7 @@
 <table>
 <tr><th>무엇</th><th>왜</th><th>어디에</th></tr>
 <tr><td>고른 파일의 임시 사본, 미리보기 이미지</td><td>처리와 전후 비교</td><td>기기의 앱 캐시</td></tr>
-<tr><td>결과 사본</td><td>결과 화면 표시, 갤러리 저장 재시도</td><td>기기의 앱 저장소. 7일 뒤 자동 삭제(영상 사본은 갤러리에 저장되는 즉시 삭제)</td></tr>
+<tr><td>결과 사본</td><td>결과 화면 표시, 갤러리 저장 재시도</td><td>기기의 앱 저장소. 7일 뒤 자동 삭제. 영상 사본은 갤러리에 저장되는 즉시(Android), 또는 다음 작업을 시작하거나 앱을 다시 열 때(iPhone·iPad) 삭제</td></tr>
 <tr><td>설정(처리 방식, 사진 저장 형식)</td><td>선택 유지</td><td>기기의 앱 설정 저장소</td></tr>
 <tr><td>마지막 작업 기록(마지막 파일 경로, 완료 여부, 완료한 작업 수)</td><td>지난 작업 이어 보기, 첫 작업 뒤에는 전면광고를 띄우지 않기</td><td>기기의 앱 설정 저장소</td></tr>
 <tr><td>예상 시간 보정값(실제 시간 ÷ 예상 시간)</td><td>이 기기에 맞는 예상 처리 시간 표시</td><td>기기의 앱 설정 저장소</td></tr>
@@ -151,11 +161,12 @@
 <p>앱을 삭제하면 위 데이터는 모두 지워집니다. 갤러리에 이미 저장된 결과는 사용자가 지울 때까지 남습니다.</p>
 
 <h2>4. 광고</h2>
-<p>이 앱은 무료이며 <strong>Google AdMob</strong>의 광고를 표시합니다(홈·결과 화면 배너, 처리 화면 광고, 결과를 열 때 전면광고). AdMob은 광고 제공을 위해 기기의 광고 ID, 대략적인 위치(IP 기준), 광고 상호작용·진단 정보 등을 수집할 수 있습니다. 이는 Google이 수집하는 것이며, 개발자는 그 데이터를 받지 않습니다. 사용자의 사진과 영상은 Google을 포함한 누구에게도 공유되지 않습니다.</p>
+<p>이 앱은 무료이며 <strong>Google AdMob</strong>의 광고를 표시합니다. 홈·화질 개선 준비·결과 화면 아래의 배너, 처리 화면의 광고, 처리를 시작할 때 3시간에 최대 1번 뜨는 전면광고, 홈 화면에서 앱을 켜거나 돌아올 때 6시간에 최대 1번 뜨는 광고입니다. 설정 화면에는 광고가 없습니다. AdMob은 광고 제공을 위해 기기의 광고 ID, 대략적인 위치(IP 기준), 광고 상호작용·진단 정보 등을 수집할 수 있습니다. 이는 Google이 수집하는 것이며, 개발자는 그 데이터를 받지 않습니다. 사용자의 사진과 영상은 Google을 포함한 누구에게도 공유되지 않습니다.</p>
 <ul>
   <li>Google의 데이터 처리: <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a></li>
-  <li>광고 ID 재설정&middot;삭제: 기기 설정 &rarr; Google &rarr; 광고 (또는 설정 &rarr; 개인정보 보호 &rarr; 광고)</li>
+  <li>광고 ID 재설정&middot;삭제(Android): 기기 설정 &rarr; Google &rarr; 광고 (또는 설정 &rarr; 개인정보 보호 &rarr; 광고)</li>
 </ul>
+<p><strong>iPhone·iPad</strong>에서는 광고 추적 안내를 먼저 보여 준 뒤 iOS가 추적 허용 여부를 묻습니다(앱 추적 투명성). 광고 식별자(IDFA)는 허용한 경우에만 쓰입니다. 허용하지 않아도 광고 수는 같고(추적 기반 맞춤 광고가 아닐 뿐) 모든 기능을 똑같이 쓸 수 있습니다. 이 선택은 설정 &rarr; 개인정보 보호 및 보안 &rarr; 추적에서 언제든 바꿀 수 있습니다.</p>
 <p><strong>유럽경제지역(EEA)&middot;영국 사용자</strong>에게는 앱을 처음 열 때 광고 개인 설정에 대한 동의를 묻습니다. 그 선택은 <strong>설정 &rarr; 광고 동의 설정</strong>에서 언제든 다시 바꿀 수 있습니다. 동의하지 않으셔도 앱의 모든 기능을 쓸 수 있습니다.</p>
 <p>광고를 봐야 쓸 수 있는 기능이나 유료 기능은 없으며, 인앱 결제도 없습니다.</p>
 
