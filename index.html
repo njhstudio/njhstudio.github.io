@@ -207,6 +207,16 @@
     padding: 0.1rem 0.7rem;
   }
   .stores a:hover { border-color: var(--accent); }
+  /* 아직 스토어에 없는 쪽: 링크 없이 점선 알약으로 "출시 예정"을 보인다. */
+  .stores .pending {
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--muted);
+    border: 1px dashed var(--accent-soft);
+    border-radius: 999px;
+    padding: 0.1rem 0.7rem;
+  }
 
   /* ---- about ---- */
   .about {
@@ -331,6 +341,7 @@
         </div>
         <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13m-5-6 6 6-6 6"/></svg></span>
       </div>
+      <p class="stores"><a href="https://play.google.com/store/apps/details?id=kr.njhouse.malgeum">Google Play</a><span class="pending">App Store 출시 예정 · Coming soon</span></p>
       <div class="desc">
         <p>업로드 없이 내 폰 안에서 사진·영상 화질을 높여요. 해상도 4배 확대와 노이즈 줄이기, 워터마크는 없어요.</p>
         <p class="en">Upscales photos and videos on your phone, with no upload: 4× resolution, noise reduction, no watermark.</p>
@@ -391,6 +402,7 @@
         </div>
         <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h13m-5-6 6 6-6 6"/></svg></span>
       </div>
+      <p class="stores"><a href="https://play.google.com/store/apps/details?id=kr.njhouse.njhdiary">Google Play</a><a href="https://apps.apple.com/kr/app/id6836799508">App Store</a></p>
       <div class="desc">
         <p>하루 한 장의 사진과 한 줄. 일기를 쓸수록 달력이 그날의 사진으로 채워져요.</p>
         <p class="en">One photo and one line a day. The more you write, the more your calendar fills with each day&rsquo;s photo.</p>
@@ -470,7 +482,8 @@
       <a href="privacy/bukjeok.html">Bukjeok</a><span class="sep">&middot;</span>
       <a href="privacy/takbon.html">TAKBON</a><span class="sep">&middot;</span>
       <a href="privacy/ieum.html">Ieum</a><span class="sep">&middot;</span>
-      <a href="privacy/ganeum.html">Ganeum</a>
+      <a href="privacy/ganeum.html">Ganeum</a><span class="sep">&middot;</span>
+      <a href="privacy/byeoldam.html">Byeoldam</a>
     </p>
     <p class="biz">
       24 Jeonnong-ro, Dongdaemun-gu, Seoul 02621, Republic of Korea
