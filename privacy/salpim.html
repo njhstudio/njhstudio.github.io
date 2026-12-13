@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — Salpim · 개인정보 처리방침</title>
+<meta name="description" content="Salpim web inspection browser privacy policy. No accounts, no developer servers; what you inspect stays on your device. · 살핌 웹 검사 브라우저의 개인정보처리방침. 계정과 개발자 서버가 없고, 검사한 데이터는 기기 안에만 남습니다.">
+<link rel="canonical" href="https://njhstudio.github.io/privacy/salpim.html">
+<!--
+  게시 위치: https://njhstudio.github.io/privacy/salpim.html
+  원본은 NJHInspector(salpim) 저장소의 docs/privacy/salpim.html 이다. **원본을 고치고 복사한다.**
+  방침과 Play 데이터 보안 양식(docs/store/data-safety.md)은 같은 사실을 말해야 한다.
+  형제 앱(bukjeok.html 등)과 같은 꼴: 한 페이지에 영문 → 한국어.
+
+  근거가 된 앱 사실(2026-12-13 코드 기준): 권한 INTERNET·ACCESS_NETWORK_STATE·CAMERA·RECORD_AUDIO·위치(대략·정확)
+  — 카메라·마이크·위치는 웹페이지가 요청하고 사용자가 앱 확인 창에서 허용할 때만 런타임 요청(D-012).
+  로그인·서버·분석·크래시 SDK·인앱결제 없음. 외부 요청: 사용자가 여는 웹사이트, 고른 검색엔진, Google AdMob·UMP,
+  (지원 기기) Android AICore 모델 다운로드. 기기 저장: 기록(비밀값 REDACTED)·북마크·설정·차단 규칙(백업 포함),
+  디버그 프로필(쿠키 선택, 백업 제외 별도 파일), WebView 데이터(백업 제외), 광고 빈도 기록.
+  광고: 하단 배너, 사각 배너(홈·내보내기 완료·리포트), 전면(내보내기 후·점검 진입·브라우저에서 홈으로), 시작 광고.
+-->
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem 5rem;
+    font: 16px/1.75 -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
+    word-break: keep-all;
+  }
+  h1 { font-size: 1.6rem; margin-top: 2.5rem; }
+  h2 { font-size: 1.15rem; margin-top: 2.25rem; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .93rem; }
+  th, td { border: 1px solid #8886; padding: .5rem .6rem; text-align: left; vertical-align: top; }
+  th { background: #8881; }
+  .lead { padding: .9rem 1.1rem; border-left: 3px solid #1F7A8C; background: #1f7a8c22; }
+  .lead p { margin: .3rem 0; }
+  hr { margin: 3.5rem 0; border: 0; border-top: 1px solid #8886; }
+  .date { opacity: .7; font-size: .9rem; }
+  .wrap { overflow-x: auto; }
+  a { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+
+<section lang="en">
+
+<h1>Privacy Policy — Salpim</h1>
+<p class="date">Effective: 2026-12-13 &middot; NJHouse</p>
+
+<div class="lead">
+  <p>Salpim (&ldquo;the app&rdquo;) is a web browser for inspecting pages on your phone: HTML, CSS, console, network requests, SEO and accessibility checks.</p>
+  <p><strong>There are no accounts, and we run no servers. What you inspect stays on your device; the developer never receives it.</strong></p>
+</div>
+
+<h2>1. What we do not collect</h2>
+<p>The developer collects <strong>no user data</strong>. None of the following is ever sent to the developer:</p>
+<ul>
+  <li>the pages you visit, your history and bookmarks</li>
+  <li>inspection data: page source and DOM, console logs, network requests and responses, cookies, storage values, report results, screenshots</li>
+  <li>debug profiles, block rules and app settings</li>
+  <li>names, e-mail addresses, phone numbers, or any identity information</li>
+</ul>
+<p>Inspection data is processed <strong>on your device</strong>. It leaves the device only when you copy, share or save it yourself (for example, sharing a HAR file). When you share, cookies, tokens and authorization headers are hidden by default; request and response bodies are not hidden, and the app tells you so before sharing.</p>
+
+<h2>2. Websites you open</h2>
+<p>The app is a browser. When you open a page, your device connects to that website directly, and the website receives your IP address, request headers, cookies and anything you send, just as with any browser. Each website handles this under its own privacy policy. Search words typed in the address bar go to the search engine you chose in settings (Google, DuckDuckGo, Bing or Naver). &ldquo;View page source&rdquo; may request the same address once more to show the original HTML. The developer does not see or receive any of this traffic.</p>
+
+<h2>3. On-device AI (supported devices only)</h2>
+<p>On supported devices, the AI features (error explanation, element explanation, alt-text suggestions, report summary, page summary) use Google&rsquo;s on-device model (Gemini Nano) through the Android system service AICore. Inputs and answers are processed <strong>on the device</strong> and are not sent to the developer or any server. Before processing, the app removes secrets such as tokens and passwords from the input. Android may download the model once; that download is handled by Google system components. On unsupported devices the AI features are not shown.</p>
+
+<h2>4. What is stored on your device</h2>
+<div class="wrap">
+<table>
+<tr><th>What</th><th>Why</th><th>Backed up?</th></tr>
+<tr><td>History (secrets in the address, such as query tokens, are replaced with <code>REDACTED</code> before saving)</td><td>Reopening recent pages</td><td>Yes, if Android backup is on</td></tr>
+<tr><td>Bookmarks</td><td>Saving pages</td><td>Yes, if Android backup is on</td></tr>
+<tr><td>Settings, request block rules</td><td>Theme, language, search engine, inspector options; blocking URLs</td><td>Yes, if Android backup is on</td></tr>
+<tr><td>Install date, time of the last app-open and full-screen ads, today&rsquo;s ad counts</td><td>Limiting how often full-screen ads appear</td><td>Yes, if Android backup is on</td></tr>
+<tr><td>Debug profiles (User-Agent, JavaScript, cache and block settings). If you turn on &ldquo;Include cookies&rdquo; (off by default), that site&rsquo;s cookies, which may include login data, are saved with the profile</td><td>Switching test setups quickly</td><td><strong>No</strong> &mdash; a separate file excluded from backup and device transfer</td></tr>
+<tr><td>Web data that websites store in the app&rsquo;s browser (cookies, cache, localStorage, IndexedDB)</td><td>Using websites</td><td><strong>No</strong></td></tr>
+<tr><td>Exported files (HAR, PDF, bug report ZIP, screenshots)</td><td>Sharing and saving</td><td>No &mdash; deleted from the app cache when the app restarts, unless you saved or shared them. Full-page screenshots you save go to your gallery</td></tr>
+</table>
+</div>
+<p>Network requests and console logs are kept in memory only while you are on the page. Android backup, when it is on, stores the items marked &ldquo;Yes&rdquo; in <strong>your own Google account</strong>; the developer cannot access it. Uninstalling the app, or clearing its storage in Android settings, deletes everything above from the device.</p>
+
+<h2>5. Advertising</h2>
+<p>The app is free and shows ads from <strong>Google AdMob</strong>: a banner at the bottom of the screen, a rectangle ad on the home, export-finished and report screens, a full-screen ad sometimes after an export, when opening a report or when leaving a page for home, and an ad sometimes when you open the app. To serve ads, AdMob may collect your device&rsquo;s advertising ID, approximate location (from IP address), and ad interaction and diagnostic data. This is collected by Google; the developer does not receive it. The pages you inspect and your inspection data are not shared with Google.</p>
+<ul>
+  <li>Google&rsquo;s data practices: <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a></li>
+  <li>Reset or delete your advertising ID: device Settings &rarr; Google &rarr; Ads (or Settings &rarr; Privacy &rarr; Ads)</li>
+</ul>
+<p><strong>If you are in the EEA or the UK</strong>, the app asks for your advertising consent the first time you open it. You can change that choice at any time under <strong>Settings &rarr; Ad privacy options</strong>. Declining does not restrict any feature of the app.</p>
+<p>No feature of the app is locked behind ads or payment, and there are no in-app purchases or subscriptions.</p>
+
+<h2>6. Permissions</h2>
+<div class="wrap">
+<table>
+<tr><th>Permission</th><th>When it is used</th><th>If you deny it</th></tr>
+<tr><td>Camera, microphone, location (approximate, precise)</td><td><strong>Only when the web page you are viewing asks</strong> and you allow it in the app&rsquo;s prompt first. Never at app start. The camera image, sound or location goes <strong>only to that web page</strong>; the app does not store or send it</td><td>That page cannot use the camera, microphone or location; everything else works</td></tr>
+<tr><td>Internet, network state</td><td>Loading pages, ads, showing the offline screen</td><td>&mdash;</td></tr>
+</table>
+</div>
+<p>The app does not ask for contacts or storage permissions. You can turn permissions off at any time in Android Settings &rarr; Apps &rarr; Salpim &rarr; Permissions.</p>
+
+<h2>7. Children</h2>
+<p>This app is a tool for web developers and is not directed at children.</p>
+
+<h2>8. Changes</h2>
+<p>If this policy changes, the date above is updated and significant changes are announced in the app.</p>
+
+<h2>9. Contact</h2>
+<p><strong>Email: <a href="mailto:njhstudio26@gmail.com">njhstudio26@gmail.com</a></strong></p>
+
+</section>
+
+<hr>
+
+<section lang="ko">
+
+<h1>개인정보 처리방침 — 살핌</h1>
+<p class="date">시행일: 2026-12-13 &middot; NJHouse</p>
+
+<div class="lead">
+  <p>살핌(이하 &ldquo;이 앱&rdquo;)은 휴대폰에서 웹페이지의 HTML·CSS·콘솔·네트워크 요청을 검사하고, SEO·접근성을 점검하는 웹 브라우저입니다.</p>
+  <p><strong>이 앱에는 계정이 없고, 우리가 운영하는 서버도 없습니다. 검사한 데이터는 기기 안에만 있고, 개발자는 받지 않습니다.</strong></p>
+</div>
+
+<h2>1. 우리가 수집하지 않는 것</h2>
+<p>이 앱의 개발자는 사용자의 어떤 정보도 <strong>수집하지 않습니다.</strong> 다음은 개발자에게 전송되지 않습니다.</p>
+<ul>
+  <li>방문한 페이지, 방문 기록과 북마크</li>
+  <li>검사 데이터: 페이지 소스·DOM, 콘솔 로그, 네트워크 요청·응답, 쿠키, 저장소 값, 점검 결과, 스크린샷</li>
+  <li>디버그 프로필, 차단 규칙, 앱 설정</li>
+  <li>이름&middot;이메일&middot;전화번호 등 신원 정보</li>
+</ul>
+<p>검사 데이터는 <strong>기기 안에서</strong> 처리됩니다. 사용자가 직접 복사·공유·저장할 때만 기기 밖으로 나갑니다(예: HAR 파일 공유). 공유할 때 쿠키·토큰·인증 헤더 같은 민감한 값은 기본으로 가려집니다. 요청·응답 본문은 가려지지 않으며, 앱이 공유 전에 이를 알려 드립니다.</p>
+
+<h2>2. 방문하는 웹사이트</h2>
+<p>이 앱은 브라우저입니다. 페이지를 열면 기기가 그 웹사이트에 직접 접속하며, 웹사이트는 일반 브라우저와 마찬가지로 IP 주소, 요청 헤더, 쿠키, 사용자가 입력해 보낸 내용을 받습니다. 이 정보에는 각 웹사이트의 개인정보처리방침이 적용됩니다. 주소창에 입력한 검색어는 설정에서 고른 검색엔진(Google, DuckDuckGo, Bing, 네이버)으로 전송됩니다. &lsquo;페이지 소스 보기&rsquo;는 원본 HTML을 보여 주려고 같은 주소를 한 번 더 요청할 수 있습니다. 개발자는 이 통신을 보거나 받지 않습니다.</p>
+
+<h2>3. 온디바이스 AI (지원 기기 한정)</h2>
+<p>지원 기기에서 AI 기능(에러 설명, 요소 설명, 대체 텍스트 제안, 리포트 요약, 페이지 요약)은 Android 시스템 서비스 AICore를 통해 Google의 온디바이스 모델(Gemini Nano)을 씁니다. 입력과 답은 <strong>기기 안에서</strong> 처리되며 개발자나 어떤 서버로도 보내지 않습니다. 앱은 처리 전에 입력에서 토큰·비밀번호 같은 비밀값을 지웁니다. 모델은 Android가 처음 한 번 내려받을 수 있으며, 이 다운로드는 Google 시스템 구성 요소가 처리합니다. 지원하지 않는 기기에서는 AI 기능이 보이지 않습니다.</p>
+
+<h2>4. 기기 안에 저장되는 것</h2>
+<div class="wrap">
+<table>
+<tr><th>무엇</th><th>왜</th><th>백업</th></tr>
+<tr><td>방문 기록(주소 안의 토큰 같은 비밀값은 저장 전에 <code>REDACTED</code>로 바꿈)</td><td>최근 페이지 다시 열기</td><td>Android 백업이 켜져 있으면 포함</td></tr>
+<tr><td>북마크</td><td>페이지 저장</td><td>Android 백업이 켜져 있으면 포함</td></tr>
+<tr><td>설정, 요청 차단 규칙</td><td>테마·언어·검색엔진·검사 도구 설정, URL 차단</td><td>Android 백업이 켜져 있으면 포함</td></tr>
+<tr><td>설치일, 마지막 시작·전면 광고 시각, 오늘 광고 횟수</td><td>전면형 광고 빈도 제한</td><td>Android 백업이 켜져 있으면 포함</td></tr>
+<tr><td>디버그 프로필(User-Agent·JavaScript·캐시·차단 설정). &lsquo;쿠키 포함&rsquo;을 켜면(기본 꺼짐) 그 사이트의 쿠키(로그인 정보가 들어 있을 수 있음)도 함께 저장</td><td>테스트 환경 빠르게 바꾸기</td><td><strong>제외</strong> &mdash; 백업·기기 이전에서 빠진 별도 파일</td></tr>
+<tr><td>웹사이트가 앱의 브라우저에 저장하는 웹 데이터(쿠키·캐시·localStorage·IndexedDB)</td><td>웹사이트 이용</td><td><strong>제외</strong></td></tr>
+<tr><td>내보낸 파일(HAR, PDF, 버그 리포트 ZIP, 스크린샷)</td><td>공유·저장</td><td>제외 &mdash; 따로 저장·공유하지 않으면 앱을 다시 시작할 때 앱 캐시에서 삭제. 저장한 전체 페이지 스크린샷은 갤러리에 저장</td></tr>
+</table>
+</div>
+<p>네트워크 요청과 콘솔 로그는 그 페이지에 있는 동안 메모리에만 있습니다. Android 백업이 켜져 있으면 &lsquo;포함&rsquo; 항목은 <strong>사용자 본인의 Google 계정</strong>에 백업되며, 개발자는 접근할 수 없습니다. 앱을 삭제하거나 안드로이드 설정에서 앱 저장공간을 지우면 위 데이터는 기기에서 모두 지워집니다.</p>
+
+<h2>5. 광고</h2>
+<p>이 앱은 무료이며 <strong>Google AdMob</strong>의 광고를 표시합니다(화면 아래 배너, 홈·내보내기 완료·리포트 화면의 사각 광고, 내보내기 뒤·리포트를 열 때·페이지에서 홈으로 나갈 때 가끔 전면광고, 앱을 켤 때 가끔 시작 광고). AdMob은 광고 제공을 위해 기기의 광고 ID, 대략적인 위치(IP 기준), 광고 상호작용·진단 정보 등을 수집할 수 있습니다. 이는 Google이 수집하는 것이며, 개발자는 그 데이터를 받지 않습니다. 검사한 페이지와 검사 데이터는 Google에 공유되지 않습니다.</p>
+<ul>
+  <li>Google의 데이터 처리: <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a></li>
+  <li>광고 ID 재설정&middot;삭제: 기기 설정 &rarr; Google &rarr; 광고 (또는 설정 &rarr; 개인정보 보호 &rarr; 광고)</li>
+</ul>
+<p><strong>유럽경제지역(EEA)&middot;영국 사용자</strong>에게는 앱을 처음 열 때 광고 개인 설정에 대한 동의를 묻습니다. 그 선택은 <strong>설정 &rarr; 광고 개인정보 옵션</strong>에서 언제든 다시 바꿀 수 있습니다. 동의하지 않으셔도 앱의 모든 기능을 쓸 수 있습니다.</p>
+<p>광고를 봐야 쓸 수 있는 기능이나 유료 기능은 없으며, 인앱 결제와 구독도 없습니다.</p>
+
+<h2>6. 권한</h2>
+<div class="wrap">
+<table>
+<tr><th>권한</th><th>쓰는 때</th><th>거부하면</th></tr>
+<tr><td>카메라, 마이크, 위치(대략·정확)</td><td><strong>보고 있는 웹페이지가 요청하고</strong>, 앱의 확인 창에서 먼저 허용했을 때만. 앱을 시작할 때는 묻지 않음. 카메라 영상·소리·위치는 <strong>그 웹페이지에만</strong> 전달되며 앱은 저장하거나 전송하지 않음</td><td>그 페이지만 카메라·마이크·위치를 쓸 수 없고, 나머지는 그대로 이용</td></tr>
+<tr><td>인터넷, 네트워크 상태</td><td>페이지 열기, 광고, 오프라인 화면 표시</td><td>&mdash;</td></tr>
+</table>
+</div>
+<p>연락처·저장소 권한은 요청하지 않습니다. 권한은 언제든 Android 설정 &rarr; 앱 &rarr; 살핌 &rarr; 권한에서 끌 수 있습니다.</p>
+
+<h2>7. 어린이</h2>
+<p>이 앱은 웹 개발자를 위한 도구이며 어린이를 대상으로 하지 않습니다.</p>
+
+<h2>8. 방침 변경</h2>
+<p>방침이 바뀌면 이 페이지의 시행일을 갱신하고, 중요한 변경은 앱 안에서 알려 드립니다.</p>
+
+<h2>9. 문의</h2>
+<p><strong>이메일: <a href="mailto:njhstudio26@gmail.com">njhstudio26@gmail.com</a></strong></p>
+
+</section>
+
+</body>
+</html>
