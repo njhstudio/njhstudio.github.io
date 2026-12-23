@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — Space Cat vs. Vacuum Empire · 개인정보 처리방침</title>
+<meta name="description" content="Space Cat vs. Vacuum Empire game privacy policy. No accounts, no developer servers; your game progress stays on your device. · 스페이스 캣 게임의 개인정보처리방침. 계정과 개발자 서버가 없고, 게임 기록은 기기 안에만 남습니다.">
+<link rel="canonical" href="https://njhstudio.github.io/privacy/spacecat.html">
+<!--
+  게시 위치: https://njhstudio.github.io/privacy/spacecat.html
+  원본은 TurnDodgeV2 저장소의 docs/privacy/spacecat.html 이다. **원본을 고치고 복사한다** —
+  게시본만 고치면 다음에 원본에서 복사할 때 조용히 되돌아간다.
+  방침과 Play 데이터 보안 양식은 같은 사실을 말해야 한다.
+
+  형제 앱(bukjeok.html 등)과 같은 꼴이다: 한 페이지에 영문 → 한국어를 모두 싣는다.
+  문서 언어는 en, 한국어 절만 section lang="ko".
+
+  근거가 된 앱 사실(2026-12-23 코드 기준, 패키지 kr.njhouse.spacecat, LÖVE2D + TurnDodgeV3-android):
+  로그인 계정·개발자 서버·인앱결제·크래시 SDK 없음. 외부 연동: Google AdMob(판 사이 전면광고, 선택형 보상형 광고 — 부활·STAR DUST),
+  Google Play 게임즈 서비스 v2(로그인 선택, 최고 점수 리더보드 제출). 시작(앱 오프닝) 광고·배너 없음.
+  기기 저장: meta_v1.txt(STAR DUST·업그레이드·슈트·일일 미션·섹터 기록·샵 구매/장착·광고 DUST 횟수), highscore.txt, savedata.txt(플레이 횟수),
+  sounddata.txt(음량), adstate_v3.txt(광고 주기), analytics_queue.txt(게임 이벤트 기록 — 현재 빌드는 외부로 보내지 않음), reward_granted.txt(보상 표식).
+  권한(매니페스트): INTERNET·ACCESS_NETWORK_STATE·VIBRATE·WAKE_LOCK·AD_ID 등. RECORD_AUDIO·BLUETOOTH는 LÖVE 엔진 기본 선언이며 게임은 마이크를 쓰지 않음.
+  UMP(EEA 동의) 미구현 — 구현하면 6절을 bukjeok.html처럼 고칠 것.
+-->
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem 5rem;
+    font: 16px/1.75 -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
+    word-break: keep-all;
+  }
+  h1 { font-size: 1.6rem; margin-top: 2.5rem; }
+  h2 { font-size: 1.15rem; margin-top: 2.25rem; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .93rem; }
+  th, td { border: 1px solid #8886; padding: .5rem .6rem; text-align: left; vertical-align: top; }
+  th { background: #8881; }
+  .lead { padding: .9rem 1.1rem; border-left: 3px solid #1F4D47; background: #1f4d4722; }
+  .lead p { margin: .3rem 0; }
+  hr { margin: 3.5rem 0; border: 0; border-top: 1px solid #8886; }
+  .date { opacity: .7; font-size: .9rem; }
+  .wrap { overflow-x: auto; }
+  a { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+
+<section lang="en">
+
+<h1>Privacy Policy — Space Cat vs. Vacuum Empire</h1>
+<p class="date">Effective: 2026-12-23 &middot; NJHouse</p>
+
+<div class="lead">
+  <p>Space Cat vs. Vacuum Empire (&ldquo;the game&rdquo;) is a one-tap arcade game: fly the space cat NOVA, dodge debris and beat the bosses of the Vacuum Empire.</p>
+  <p><strong>There are no accounts, and we run no servers. Your game progress stays on your device and is never sent to the developer.</strong></p>
+</div>
+
+<h2>1. What we do not collect</h2>
+<p>The developer collects <strong>no user data</strong>. None of the following is ever sent to the developer:</p>
+<ul>
+  <li>your scores, STAR DUST, upgrades, shop items or any other game progress</li>
+  <li>game settings</li>
+  <li>names, e-mail addresses, phone numbers, location, contacts, photos, or any identity information</li>
+</ul>
+<p>The game does not use the microphone, camera or your location.</p>
+
+<h2>2. What is stored on your device</h2>
+<div class="wrap">
+<table>
+<tr><th>What</th><th>Why</th><th>Where</th></tr>
+<tr><td>Game progress: STAR DUST, upgrades, suits, daily missions, sector records and stars, shop items bought and equipped</td><td>Keeping your progress between plays</td><td>App storage on device</td></tr>
+<tr><td>High score and number of plays</td><td>Showing your best score; the leaderboard (if you sign in)</td><td>App storage on device</td></tr>
+<tr><td>Sound volume</td><td>Remembering your setting</td><td>App storage on device</td></tr>
+<tr><td>Ad timing records (plays since the last full-screen ad, today&rsquo;s rewarded-ad count for STAR DUST)</td><td>Limiting how often ads appear</td><td>App storage on device</td></tr>
+<tr><td>A log of game events (for example, a stage cleared or a run ended)</td><td>Balancing the game during development. The current version does not send it anywhere.</td><td>App storage on device</td></tr>
+</table>
+</div>
+<p>Uninstalling the game, or clearing its storage in Android settings, deletes all of the above.</p>
+
+<h2>3. Leaderboard (Google Play Games Services, optional)</h2>
+<p>The game can sign you in to <strong>Google Play Games</strong> to show a high-score leaderboard. If you sign in, the game sends your <strong>high score</strong> to Google Play Games, which processes it together with your Play Games player ID, profile name and avatar. Whether other players can see your profile and scores is set in your Play Games profile. The developer does not receive your Google account information.</p>
+<p>Signing in is optional; you can play everything without it. Google&rsquo;s privacy policy: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>. You can manage or delete your Play Games profile in the Google Play Games app or your Google Account.</p>
+
+<h2>4. Advertising</h2>
+<p>The game is free and shows ads from <strong>Google AdMob</strong>: a full-screen ad sometimes after a run ends (never in your first plays), and <strong>rewarded ads that you choose to watch</strong> &mdash; to revive once per run, or to receive STAR DUST in the shop (a few times a day). There are no banner ads and no ads when you open the game. To serve ads, AdMob may collect your device&rsquo;s advertising ID, approximate location (from IP address), and ad interaction and diagnostic data. This is collected by Google; the developer does not receive it. Your game progress is not shared with Google.</p>
+<ul>
+  <li>Google&rsquo;s data practices: <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a></li>
+  <li>Reset or delete your advertising ID: device Settings &rarr; Google &rarr; Ads (or Settings &rarr; Privacy &rarr; Ads)</li>
+</ul>
+<p>There are no in-app purchases or subscriptions. Shop items are bought only with in-game STAR DUST.</p>
+
+<h2>5. Permissions</h2>
+<div class="wrap">
+<table>
+<tr><th>Permission</th><th>When it is used</th></tr>
+<tr><td>Internet, network state</td><td>Ads and the Google Play Games leaderboard</td></tr>
+<tr><td>Vibration</td><td>Short vibrations for game feedback (can be turned off with the sound button)</td></tr>
+<tr><td>Keep screen on</td><td>Keeping the screen awake while you play</td></tr>
+<tr><td>Advertising ID</td><td>Used by Google AdMob as described above</td></tr>
+</table>
+</div>
+<p>The game engine (LÖVE) also declares microphone and Bluetooth permissions by default. The game never asks for them and never uses the microphone or Bluetooth.</p>
+
+<h2>6. Children</h2>
+<p>The game is not directed at children under 13, and the developer does not knowingly collect information from children.</p>
+
+<h2>7. Changes</h2>
+<p>If this policy changes, the date above is updated and significant changes are announced in the game.</p>
+
+<h2>8. Contact</h2>
+<p><strong>Email: <a href="mailto:njhstudio26@gmail.com">njhstudio26@gmail.com</a></strong></p>
+
+</section>
+
+<hr>
+
+<section lang="ko">
+
+<h1>개인정보 처리방침 — 스페이스 캣 vs. 청소기 제국</h1>
+<p class="date">시행일: 2026-12-23 &middot; NJHouse</p>
+
+<div class="lead">
+  <p>Space Cat vs. Vacuum Empire(이하 &ldquo;이 게임&rdquo;)는 우주 고양이 NOVA를 한 번의 탭으로 날려 우주 쓰레기를 피하고 청소기 제국의 보스를 물리치는 아케이드 게임입니다.</p>
+  <p><strong>이 게임에는 계정이 없고, 우리가 운영하는 서버도 없습니다. 게임 기록은 기기 안에만 저장되며 개발자에게 전송되지 않습니다.</strong></p>
+</div>
+
+<h2>1. 우리가 수집하지 않는 것</h2>
+<p>이 게임의 개발자는 사용자의 어떤 정보도 <strong>수집하지 않습니다.</strong> 다음은 개발자에게 전송되지 않습니다.</p>
+<ul>
+  <li>점수, STAR DUST, 업그레이드, 아이템샵 상품 등 게임 진행 기록</li>
+  <li>게임 설정</li>
+  <li>이름&middot;이메일&middot;전화번호&middot;위치&middot;연락처&middot;사진 등 신원 정보</li>
+</ul>
+<p>이 게임은 마이크, 카메라, 위치를 사용하지 않습니다.</p>
+
+<h2>2. 기기 안에 저장되는 것</h2>
+<div class="wrap">
+<table>
+<tr><th>무엇</th><th>왜</th><th>어디에</th></tr>
+<tr><td>게임 진행: STAR DUST, 업그레이드, 슈트, 일일 미션, 섹터 기록·별, 아이템샵 구매·장착 상품</td><td>다음 판에도 진행 상황 유지</td><td>기기의 앱 저장소</td></tr>
+<tr><td>최고 점수, 플레이 횟수</td><td>최고 점수 표시, (로그인 시) 리더보드</td><td>기기의 앱 저장소</td></tr>
+<tr><td>음량</td><td>설정 기억</td><td>기기의 앱 저장소</td></tr>
+<tr><td>광고 주기 기록(마지막 전면광고 이후 판 수, 오늘 STAR DUST 보상형 광고 횟수)</td><td>광고 빈도 제한</td><td>기기의 앱 저장소</td></tr>
+<tr><td>게임 이벤트 기록(예: 스테이지 클리어, 판 종료)</td><td>개발 중 난이도 조정. 현재 버전은 어디로도 보내지 않습니다.</td><td>기기의 앱 저장소</td></tr>
+</table>
+</div>
+<p>게임을 삭제하거나 안드로이드 설정에서 앱 저장공간을 지우면 위 데이터는 모두 지워집니다.</p>
+
+<h2>3. 리더보드(Google Play 게임즈 서비스, 선택)</h2>
+<p>이 게임은 최고 점수 리더보드를 보여 주기 위해 <strong>Google Play 게임즈</strong> 로그인을 사용할 수 있습니다. 로그인하면 <strong>최고 점수</strong>가 Google Play 게임즈로 전송되며, Google이 Play 게임즈 플레이어 ID·프로필 이름·아바타와 함께 처리합니다. 다른 플레이어에게 프로필과 점수를 공개할지는 Play 게임즈 프로필 설정에서 정합니다. 개발자는 사용자의 Google 계정 정보를 받지 않습니다.</p>
+<p>로그인은 선택 사항이며, 로그인하지 않아도 게임의 모든 기능을 쓸 수 있습니다. Google 개인정보처리방침: <a href="https://policies.google.com/privacy?hl=ko">policies.google.com/privacy</a>. Play 게임즈 프로필은 Google Play 게임즈 앱이나 Google 계정에서 관리&middot;삭제할 수 있습니다.</p>
+
+<h2>4. 광고</h2>
+<p>이 게임은 무료이며 <strong>Google AdMob</strong>의 광고를 표시합니다(판이 끝난 뒤 가끔 전면광고 — 처음 몇 판은 없음, 그리고 <strong>사용자가 직접 골라서 보는 보상형 광고</strong> — 판마다 한 번 부활, 아이템샵에서 하루 몇 번 STAR DUST 받기). 배너 광고와 앱을 켤 때 나오는 광고는 없습니다. AdMob은 광고 제공을 위해 기기의 광고 ID, 대략적인 위치(IP 기준), 광고 상호작용·진단 정보 등을 수집할 수 있습니다. 이는 Google이 수집하는 것이며, 개발자는 그 데이터를 받지 않습니다. 게임 기록은 Google에 공유되지 않습니다.</p>
+<ul>
+  <li>Google의 데이터 처리: <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a></li>
+  <li>광고 ID 재설정&middot;삭제: 기기 설정 &rarr; Google &rarr; 광고 (또는 설정 &rarr; 개인정보 보호 &rarr; 광고)</li>
+</ul>
+<p>인앱 결제와 구독은 없습니다. 아이템샵 상품은 게임 안의 STAR DUST로만 구매합니다.</p>
+
+<h2>5. 권한</h2>
+<div class="wrap">
+<table>
+<tr><th>권한</th><th>쓰는 때</th></tr>
+<tr><td>인터넷, 네트워크 상태</td><td>광고, Google Play 게임즈 리더보드</td></tr>
+<tr><td>진동</td><td>게임 반응용 짧은 진동(소리 버튼으로 끌 수 있음)</td></tr>
+<tr><td>화면 켜짐 유지</td><td>플레이 중 화면이 꺼지지 않게</td></tr>
+<tr><td>광고 ID</td><td>위 4절의 Google AdMob 광고</td></tr>
+</table>
+</div>
+<p>게임 엔진(LÖVE)이 기본으로 마이크·블루투스 권한을 선언하지만, 이 게임은 그 권한을 요청하지 않으며 마이크와 블루투스를 사용하지 않습니다.</p>
+
+<h2>6. 어린이</h2>
+<p>이 게임은 만 13세 미만 어린이를 대상으로 하지 않으며, 개발자는 어린이의 정보를 고의로 수집하지 않습니다.</p>
+
+<h2>7. 방침 변경</h2>
+<p>방침이 바뀌면 이 페이지의 시행일을 갱신하고, 중요한 변경은 게임 안에서 알려 드립니다.</p>
+
+<h2>8. 문의</h2>
+<p><strong>이메일: <a href="mailto:njhstudio26@gmail.com">njhstudio26@gmail.com</a></strong></p>
+
+</section>
+
+</body>
+</html>
